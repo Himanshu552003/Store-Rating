@@ -22,13 +22,13 @@ async function getRatingSummary(storeIds) {
   return summary;
 }
 
-// used when sorting by rating, stores without rating go to the end
-function sortByRating(list, order) {
+// used when sorting by a calculated rating field, stores without rating go to the end
+function sortByRating(list, order, field = 'rating') {
   return list.sort((a, b) => {
-    if (a.rating === null && b.rating === null) return 0;
-    if (a.rating === null) return 1;
-    if (b.rating === null) return -1;
-    return order === 'desc' ? b.rating - a.rating : a.rating - b.rating;
+    if (a[field] === null && b[field] === null) return 0;
+    if (a[field] === null) return 1;
+    if (b[field] === null) return -1;
+    return order === 'desc' ? b[field] - a[field] : a[field] - b[field];
   });
 }
 

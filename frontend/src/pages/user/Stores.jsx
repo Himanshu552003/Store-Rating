@@ -64,6 +64,7 @@ function Stores() {
     {
       key: 'myRating',
       label: 'Your Rating',
+      sortable: true,
       render: (row) => (row.myRating ? `${row.myRating} / 5` : <span className="muted">Not rated</span>),
     },
     {

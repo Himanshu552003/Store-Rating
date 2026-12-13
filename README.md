@@ -65,7 +65,8 @@ A full stack web application where users can rate stores (1 to 5). There is a si
 ### Form Validations
 | Field | Rule |
 |---|---|
-| Name | 20 to 60 characters |
+| Name (users) | 20 to 60 characters |
+| Store name | required, max 60 characters |
 | Address | max 400 characters |
 | Password | 8 to 16 characters, at least 1 uppercase letter and 1 special character |
 | Email | standard email format |

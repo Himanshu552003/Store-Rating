@@ -3,7 +3,9 @@ const ApiError = require('../utils/ApiError');
 const { getSortParams, parseId, addContainsFilter } = require('../utils/helpers');
 const { getRatingSummary, sortByRating } = require('../utils/rating');
 
-const SORT_FIELDS = ['name', 'address', 'rating'];
+const SORT_FIELDS = ['name', 'address', 'rating', 'myRating'];
+// these are calculated after fetching, so they are sorted in JS
+const CALCULATED_FIELDS = ['rating', 'myRating'];
 
 // GET /api/stores?name=&address=&sortBy=&order=
 // list of stores for normal users, with overall rating and the user's own rating
@@ -17,7 +19,7 @@ async function getStores(req, res) {
 
   const stores = await prisma.store.findMany({
     where,
-    orderBy: sortBy === 'rating' ? { name: 'asc' } : { [sortBy]: order },
+    orderBy: CALCULATED_FIELDS.includes(sortBy) ? { name: 'asc' } : { [sortBy]: order },
     select: {
       id: true,
       name: true,
@@ -40,8 +42,8 @@ async function getStores(req, res) {
     myRating: store.ratings.length > 0 ? store.ratings[0].value : null,
   }));
 
-  if (sortBy === 'rating') {
-    result = sortByRating(result, order);
+  if (CALCULATED_FIELDS.includes(sortBy)) {
+    result = sortByRating(result, order, sortBy);
   }
 
   res.json({ stores: result });

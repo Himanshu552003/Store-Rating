@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { adminService } from '../../api/services';
 import { getErrorMessage, getFieldErrors } from '../../api/axios';
-import { validateAddress, validateEmail, validateFields, validateName } from '../../utils/validation';
+import { validateAddress, validateEmail, validateFields, validateStoreName } from '../../utils/validation';
 import FormField from '../../components/FormField';
 import Alert from '../../components/Alert';
 
@@ -35,7 +35,7 @@ function AddStore() {
     setServerError('');
 
     const newErrors = validateFields(form, {
-      name: validateName,
+      name: validateStoreName,
       email: validateEmail,
       address: validateAddress,
     });
@@ -74,7 +74,7 @@ function AddStore() {
           value={form.name}
           onChange={handleChange}
           error={errors.name}
-          placeholder="20 to 60 characters"
+          maxLength={60}
         />
         <FormField
           label="Store Email"

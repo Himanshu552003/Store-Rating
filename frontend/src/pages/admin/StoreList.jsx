@@ -18,7 +18,7 @@ const columns = [
   { key: 'name', label: 'Name', sortable: true },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'address', label: 'Address', sortable: true },
-  { key: 'owner', label: 'Owner', render: (row) => (row.owner ? row.owner.name : '-') },
+  { key: 'owner', label: 'Owner', sortable: true, render: (row) => (row.owner ? row.owner.name : '-') },
   {
     key: 'rating',
     label: 'Rating',

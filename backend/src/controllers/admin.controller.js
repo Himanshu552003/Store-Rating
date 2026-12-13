@@ -6,7 +6,14 @@ const { getSortParams, parseId, formatRating, addContainsFilter } = require('../
 const { getRatingSummary, sortByRating } = require('../utils/rating');
 
 const USER_SORT_FIELDS = ['name', 'email', 'address', 'role', 'createdAt'];
-const STORE_SORT_FIELDS = ['name', 'email', 'address', 'rating', 'createdAt'];
+const STORE_SORT_FIELDS = ['name', 'email', 'address', 'owner', 'rating', 'createdAt'];
+
+function getStoreOrderBy(sortBy, order) {
+  // rating is calculated, so it is sorted after fetching
+  if (sortBy === 'rating') return { name: 'asc' };
+  if (sortBy === 'owner') return { owner: { name: order } };
+  return { [sortBy]: order };
+}
 
 // GET /api/admin/stats
 async function getDashboardStats(req, res) {
@@ -105,8 +112,7 @@ async function getStores(req, res) {
 
   const stores = await prisma.store.findMany({
     where,
-    // rating is calculated, so it is sorted after fetching
-    orderBy: sortBy === 'rating' ? { name: 'asc' } : { [sortBy]: order },
+    orderBy: getStoreOrderBy(sortBy, order),
     select: {
       id: true,
       name: true,
