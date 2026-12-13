@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+backend/uploads/
+SETUP.md
+*.log
+.DS_Store
+.vscode/
