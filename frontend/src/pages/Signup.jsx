@@ -72,7 +72,7 @@ function Signup() {
             value={form.name}
             onChange={handleChange}
             error={errors.name}
-            placeholder="20 to 60 characters"
+            maxLength={60}
           />
           <FormField label="Email" name="email" type="email" value={form.email} onChange={handleChange} error={errors.email} />
           <FormField

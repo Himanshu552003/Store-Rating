@@ -2,10 +2,11 @@ const { z } = require('zod');
 
 const ROLES = ['ADMIN', 'USER', 'STORE_OWNER'];
 
+// user full name, 60 is the column size in the database
 const nameField = z
   .string({ required_error: 'Name is required' })
   .trim()
-  .min(20, 'Name must be at least 20 characters')
+  .min(1, 'Name is required')
   .max(60, 'Name must not exceed 60 characters');
 
 const emailField = z
@@ -59,11 +60,10 @@ const createUserSchema =signupSchema.extend({
   role: z.enum(ROLES, { errorMap: () => ({ message: 'Role must be ADMIN, USER or STORE_OWNER' }) }),
 });
 
-// store name only needs to be present, 60 is the column size in the database
 const storeNameField = z
   .string({ required_error: 'Store name is required' })
   .trim()
-  .min(1, 'Store name is required')
+  .min(20, 'Store name must be at least 20 characters')
   .max(60, 'Store name must not exceed 60 characters');
 
 const createStoreSchema = z.object({

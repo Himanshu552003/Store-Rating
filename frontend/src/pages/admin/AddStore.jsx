@@ -74,6 +74,7 @@ function AddStore() {
           value={form.name}
           onChange={handleChange}
           error={errors.name}
+          placeholder="20 to 60 characters"
           maxLength={60}
         />
         <FormField

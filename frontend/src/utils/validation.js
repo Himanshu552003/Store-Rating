@@ -5,15 +5,14 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validateName(name) {
   const value = name.trim();
   if (!value) return 'Name is required';
-  if (value.length < 20) return 'Name must be at least 20 characters';
   if (value.length > 60) return 'Name must not exceed 60 characters';
   return '';
 }
 
-// store names have no minimum length, only the database limit of 60
 export function validateStoreName(name) {
   const value = name.trim();
   if (!value) return 'Store name is required';
+  if (value.length < 20) return 'Store name must be at least 20 characters';
   if (value.length > 60) return 'Store name must not exceed 60 characters';
   return '';
 }
